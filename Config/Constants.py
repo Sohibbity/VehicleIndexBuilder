@@ -12,3 +12,9 @@ PARAM_START = "start"
 PARAM_ROWS = "rows"
 PARAM_FIELD = "field"
 PARAM_INPUT = "input"
+
+
+# Index Constants
+
+INDEX_NAME = "vehicle_catalog_index"
+

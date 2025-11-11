@@ -8,11 +8,11 @@ Setup: Sign up for free trial at https://www.marketcheck.com (500 requests/month
 """
 
 import logging
-import os
 
 import requests
 
-from Config.Constants import PARAM_INPUT, PARAM_FIELD, TAXONOMY_ENDPOINT, PARAM_MODEL, PARAM_API_KEY, PARAM_YEAR
+from Config.Constants import PARAM_INPUT, PARAM_FIELD, TAXONOMY_ENDPOINT, PARAM_MODEL, PARAM_API_KEY, PARAM_YEAR, \
+    PARAM_MAKE
 
 logger = logging.getLogger(__name__)
 class MarketCheckClient:
@@ -32,11 +32,11 @@ class MarketCheckClient:
         return result
 
 
-    def retrieve_taxonomy_data_models(self, model: str):
+    def retrieve_vehicle_model_information(self, make: str):
         model_params = {
             PARAM_INPUT: "",
-            PARAM_FIELD: "trim",
-            PARAM_MODEL: model
+            PARAM_FIELD: "model",
+            PARAM_MAKE: make
         }
         result = self._call_api(TAXONOMY_ENDPOINT, model_params)
         return result
