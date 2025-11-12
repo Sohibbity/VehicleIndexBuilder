@@ -16,8 +16,8 @@ class IndexFileWriter:
     async def retrieve_vehicle_catalog(self):
         vehicle_makes_list = self.vehicle_data_retriever.retrieve_registry_of_vehicle_makes()['terms']
         tasks = []
-
-        for vehicle_make in vehicle_makes_list[:1]:
+        # Limiting to 15 to preserve free tier API Quota
+        for vehicle_make in vehicle_makes_list[:15]:
             # MarketCheck Free Tier is limited to 5 requests/second
             # This is to prevent allotted throughput
             await asyncio.sleep(.5)

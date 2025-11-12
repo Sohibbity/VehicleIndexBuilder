@@ -119,22 +119,17 @@ class IndexBuilder:
             print(f"❌ Index '{index_name}' does NOT exist")
 
 
-    def _csv_to_doc_generator(self, file_path: str, index_name = INDEX_NAME):
+    def _csv_to_doc_generator(self, file_path: str):
         with open(file_path, mode='r') as file:
             vehicle_catalog_file = csv.DictReader(file)
 
             for vehicle_information in vehicle_catalog_file:
-                yield  {
-                    "_index": INDEX_NAME,
-                    "_source": {
-                    MAKE: vehicle_information[MAKE],
-                    MODELS: ast.literal_eval(vehicle_information[MODELS])
+                models_list = ast.literal_eval(vehicle_information[MODELS])
+                for model in models_list:
+                    yield {
+                        "_index": INDEX_NAME,
+                        "_source": {
+                            "make": vehicle_information[MAKE],
+                            "model": model  # Singular, not array
+                        }
                     }
-                }
-
-
-
-
-
-
-

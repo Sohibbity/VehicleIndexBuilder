@@ -8,7 +8,7 @@ VEHICLE_INDEX_SCHEMA = {
             'make': {
                 'type': 'keyword'  # EXACT ONLY - no fuzzy needed
             },
-            'models': {
+            'model': {
                 'type': 'text',  # FUZZY MATCHING - this is what we need
                 'analyzer': 'standard'
             }
